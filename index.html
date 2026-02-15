@@ -1,0 +1,118 @@
+
+   <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RH Store</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff0000">
+
+<style>
+body{margin:0;background:#0b0b0b;color:white;font-family:Arial}
+header{background:#070707;padding:15px;text-align:center;border-bottom:2px solid red}
+
+.hero{
+background:url("https://images.unsplash.com/photo-1520975922203-bb5a1d93a4fa") center/cover;
+padding:90px 20px;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:15px;
+padding:15px;
+}
+
+.card{
+background:#111;
+padding:10px;
+border:1px solid #333;
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+button{
+background:red;
+color:white;
+border:none;
+padding:10px;
+cursor:pointer;
+}
+
+.floatCart{
+position:fixed;
+right:15px;
+bottom:80px;
+background:red;
+padding:12px 15px;
+border-radius:30px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>RH STORE</header>
+
+<section class="hero">
+<h1>ESTILO STREETWEAR</h1>
+<p>Loja Premium</p>
+</section>
+
+<div class="grid" id="produtos"></div>
+
+<div class="floatCart">
+🛒 <span id="cartCount">0</span>
+</div>
+
+<script>
+const produtosDiv=document.getElementById("produtos")
+const cartCount=document.getElementById("cartCount")
+
+let produtos=[
+{nome:"Nike Hoodie",preco:199,img:"https://picsum.photos/300?1"},
+{nome:"Supreme Shirt",preco:249,img:"https://picsum.photos/300?2"},
+{nome:"Gucci Sneaker",preco:799,img:"https://picsum.photos/300?3"}
+]
+
+let cart=[]
+
+function render(){
+produtosDiv.innerHTML=""
+produtos.forEach((p,i)=>{
+produtosDiv.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<h4>${p.nome}</h4>
+<p>R$${p.preco}</p>
+<button onclick="add(${i})">Comprar</button>
+</div>`
+})
+}
+
+function add(i){
+cart.push(produtos[i])
+cartCount.innerText=cart.length
+}
+
+render()
+
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("sw.js")
+.then(()=>console.log("SW ativo"))
+.catch(err=>console.log(err))
+}
+</script>
+
+</body>
+</html>
+   
